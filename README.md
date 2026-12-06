@@ -44,13 +44,16 @@ stream.
 
 ## Releasing a new version
 
+On GitHub: **Actions → Release → Run workflow**, enter the version (e.g.
+`0.3.1`) and run it. Or from a terminal:
+
 ```
 git tag v0.3.1
 git push origin v0.3.1
 ```
 
-The **Release** workflow builds `SnapcastBridge-0.3.1.zip`, publishes it as a
-GitHub release and updates `repo.xml`, which is what Lyrion reads.
+Either way the workflow builds `releases/SnapcastBridge-0.3.1.zip` and updates
+`repo.xml` on `main`, which is what Lyrion reads.
 
 ## Building squeezelite
 

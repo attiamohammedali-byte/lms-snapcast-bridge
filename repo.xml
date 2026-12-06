@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extensions>
+	<details>
+		<title lang="EN">Snapcast Bridge</title>
+	</details>
+	<plugins>
+		<plugin name="SnapcastBridge" version="0.3.0" minTarget="8.0" maxTarget="*">
+			<title lang="EN">Snapcast Bridge</title>
+			<desc lang="EN">Use Snapcast groups as Lyrion players. Includes squeezelite for x86_64, ARM64 and ARMv7.</desc>
+			<changes lang="EN">https://github.com/attiamohammedali-byte/lms-snapcast-bridge/commits/main</changes>
+			<creator>Snapcast Bridge contributors</creator>
+			<category>hardware</category>
+			<link>https://github.com/attiamohammedali-byte/lms-snapcast-bridge</link>
+			<url>https://raw.githubusercontent.com/attiamohammedali-byte/lms-snapcast-bridge/main/releases/SnapcastBridge-0.3.0.zip</url>
+			<sha>7f93ad7a0dd1a9538488d0b26ce9e2f8032c26ce</sha>
+		</plugin>
+	</plugins>
+</extensions>

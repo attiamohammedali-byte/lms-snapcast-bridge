@@ -2,28 +2,30 @@
 # Build the plugin zip and the Lyrion repository file (repo.xml).
 #
 #   scripts/package.sh <version> <owner/repo>
-#   e.g. scripts/package.sh 0.3.1 alice/lyrion-snapcast-bridge
+#   e.g. scripts/package.sh 0.3.1 attiamohammedali-byte/lms-snapcast-bridge
 #
-# Output: dist/SnapcastBridge-<version>.zip and dist/repo.xml
+# Writes releases/SnapcastBridge-<version>.zip and repo.xml. Commit both to
+# main: Lyrion downloads the zip straight from the repository.
 set -euo pipefail
 
 VERSION=${1:?version}
 REPO=${2:?owner/repo}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 DIST=$ROOT/dist
+OUT=$ROOT/releases
 ZIP=SnapcastBridge-$VERSION.zip
 
-rm -rf "$DIST" && mkdir -p "$DIST/stage"
+rm -rf "$DIST" && mkdir -p "$DIST/stage" "$OUT"
 cp -r "$ROOT/SnapcastBridge" "$DIST/stage/"
 
 PLUGIN=$DIST/stage/SnapcastBridge
 sed -i "s#<version>[^<]*</version>#<version>$VERSION</version>#" "$PLUGIN/install.xml"
 chmod 755 "$PLUGIN"/squeezelite/*/squeezelite "$PLUGIN"/helper/*.pl
 
-(cd "$DIST/stage" && zip -qrX "$DIST/$ZIP" SnapcastBridge)
-SHA=$(sha1sum "$DIST/$ZIP" | cut -d' ' -f1)
+(cd "$DIST/stage" && zip -qrX "$OUT/$ZIP" SnapcastBridge)
+SHA=$(sha1sum "$OUT/$ZIP" | cut -d' ' -f1)
 
-cat > "$DIST/repo.xml" <<EOF
+cat > "$ROOT/repo.xml" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <extensions>
 	<details>
@@ -33,16 +35,17 @@ cat > "$DIST/repo.xml" <<EOF
 		<plugin name="SnapcastBridge" version="$VERSION" minTarget="8.0" maxTarget="*">
 			<title lang="EN">Snapcast Bridge</title>
 			<desc lang="EN">Use Snapcast groups as Lyrion players. Includes squeezelite for x86_64, ARM64 and ARMv7.</desc>
-			<changes lang="EN">https://github.com/$REPO/releases/tag/v$VERSION</changes>
+			<changes lang="EN">https://github.com/$REPO/commits/main</changes>
 			<creator>Snapcast Bridge contributors</creator>
 			<category>hardware</category>
 			<link>https://github.com/$REPO</link>
-			<url>https://github.com/$REPO/releases/download/v$VERSION/$ZIP</url>
+			<url>https://raw.githubusercontent.com/$REPO/main/releases/$ZIP</url>
 			<sha>$SHA</sha>
 		</plugin>
 	</plugins>
 </extensions>
 EOF
 
-rm -rf "$DIST/stage"
-echo "built $DIST/$ZIP (sha1 $SHA) and $DIST/repo.xml"
+rm -rf "$DIST"
+sed -i "s#<version>[^<]*</version>#<version>$VERSION</version>#" "$ROOT/SnapcastBridge/install.xml"
+echo "built releases/$ZIP (sha1 $SHA) and repo.xml"
