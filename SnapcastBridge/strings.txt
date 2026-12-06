@@ -1,0 +1,62 @@
+PLUGIN_SNAPCASTBRIDGE
+	EN	Snapcast Bridge
+
+PLUGIN_SNAPCASTBRIDGE_DESC
+	EN	Use Snapcast groups as Lyrion players.
+
+PLUGIN_SNAPCASTBRIDGE_HOST
+	EN	Snapserver host
+
+PLUGIN_SNAPCASTBRIDGE_HOST_DESC
+	EN	LAN IP or hostname of your Snapserver (not 127.0.0.1 when Lyrion runs in Docker bridge mode). Audio is sent to this host too.
+
+PLUGIN_SNAPCASTBRIDGE_RPCPORT
+	EN	Snapserver HTTP port
+
+PLUGIN_SNAPCASTBRIDGE_RPCPORT_DESC
+	EN	Port of Snapserver's HTTP JSON-RPC interface (default 1780).
+
+PLUGIN_SNAPCASTBRIDGE_BASEPORT
+	EN	First stream port
+
+PLUGIN_SNAPCASTBRIDGE_BASEPORT_DESC
+	EN	Each group gets its own TCP stream on Snapserver, numbered from this port. Ports stay fixed once assigned.
+
+PLUGIN_SNAPCASTBRIDGE_RATE
+	EN	Sample rate
+
+PLUGIN_SNAPCASTBRIDGE_RATE_DESC
+	EN	Lyrion resamples everything to this rate (44100 or 48000 recommended). Changing it re-creates the streams.
+
+PLUGIN_SNAPCASTBRIDGE_SQUEEZELITE
+	EN	Squeezelite path
+
+PLUGIN_SNAPCASTBRIDGE_SQUEEZELITE_DESC
+	EN	Leave empty to use the built-in squeezelite (x86_64, ARM64 and ARMv7 included). Enter a path only to use a different build.
+
+PLUGIN_SNAPCASTBRIDGE_EXTRA
+	EN	Extra squeezelite options
+
+PLUGIN_SNAPCASTBRIDGE_EXTRA_DESC
+	EN	Appended to every squeezelite command line, e.g. -d all=info for debugging.
+
+PLUGIN_SNAPCASTBRIDGE_EXCLUDE
+	EN	Ignore groups
+
+PLUGIN_SNAPCASTBRIDGE_EXCLUDE_DESC
+	EN	Comma-separated group names that should not become Lyrion players.
+
+PLUGIN_SNAPCASTBRIDGE_AUTOSWITCH
+	EN	Switch group on play
+
+PLUGIN_SNAPCASTBRIDGE_AUTOSWITCH_DESC
+	EN	When playback starts on a bridge player, switch its Snapcast group to the Lyrion stream.
+
+PLUGIN_SNAPCASTBRIDGE_ZONES
+	EN	Players
+
+PLUGIN_SNAPCASTBRIDGE_ZONES_DESC
+	EN	Snapcast groups currently bridged. Players are named after the Snapcast group (or its speakers) the first time; rename them in Lyrion's player settings and the new name sticks. If a stream shows as missing, your Snapserver does not allow adding streams over RPC: paste the lines below into the [stream] section of snapserver.conf and restart Snapserver.
+
+PLUGIN_SNAPCASTBRIDGE_NO_ZONES
+	EN	No Snapcast groups with connected clients found yet.

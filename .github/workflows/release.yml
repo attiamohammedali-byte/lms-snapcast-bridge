@@ -1,0 +1,44 @@
+name: Release
+
+# Push a tag like v0.3.1 to publish a new version:
+#   git tag v0.3.1 && git push origin v0.3.1
+# This builds the plugin zip, attaches it to a GitHub release and updates
+# repo.xml on main, so Lyrion offers the update in Settings > Plugins.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package plugin
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          ./scripts/package.sh "$VERSION" "$GITHUB_REPOSITORY"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/SnapcastBridge-$VERSION.zip" \
+            --title "Snapcast Bridge $VERSION" --generate-notes
+
+      - name: Update repo.xml on main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          cp dist/repo.xml repo.xml
+          sed -i "s#<version>[^<]*</version>#<version>$VERSION</version>#" SnapcastBridge/install.xml
+          git add repo.xml SnapcastBridge/install.xml
+          git commit -m "Release $VERSION" || echo "nothing to commit"
+          git push origin main

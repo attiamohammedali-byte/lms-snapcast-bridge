@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<extension>
+	<id>7c3a5e2e-6b1f-4f7e-9a51-5d1c0b8e2f41</id>
+	<name>PLUGIN_SNAPCASTBRIDGE</name>
+	<module>Plugins::SnapcastBridge::Plugin</module>
+	<version>0.3.0</version>
+	<description>PLUGIN_SNAPCASTBRIDGE_DESC</description>
+	<creator>Snapcast Bridge contributors</creator>
+	<defaultState>enabled</defaultState>
+	<optionsURL>plugins/SnapcastBridge/settings/basic.html</optionsURL>
+	<targetApplication>
+		<id>SqueezeCenter</id>
+		<minVersion>8.0</minVersion>
+		<maxVersion>*</maxVersion>
+	</targetApplication>
+</extension>

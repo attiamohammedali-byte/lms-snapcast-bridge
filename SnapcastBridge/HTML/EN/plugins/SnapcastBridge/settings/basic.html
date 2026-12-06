@@ -1,0 +1,67 @@
+[% PROCESS settings/header.html %]
+
+	[% IF lastError %]
+	<p style="color:#c00"><b>[% lastError | html %]</b></p>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_HOST" desc="PLUGIN_SNAPCASTBRIDGE_HOST_DESC" %]
+		<input type="text" class="stdedit" name="pref_host" value="[% prefs.pref_host | html %]" size="30">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_RPCPORT" desc="PLUGIN_SNAPCASTBRIDGE_RPCPORT_DESC" %]
+		<input type="text" class="stdedit" name="pref_rpcport" value="[% prefs.pref_rpcport | html %]" size="6">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_BASEPORT" desc="PLUGIN_SNAPCASTBRIDGE_BASEPORT_DESC" %]
+		<input type="text" class="stdedit" name="pref_baseport" value="[% prefs.pref_baseport | html %]" size="6">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_RATE" desc="PLUGIN_SNAPCASTBRIDGE_RATE_DESC" %]
+		<select class="stdedit" name="pref_rate">
+			[% FOREACH r IN [44100, 48000, 88200, 96000] %]
+			<option value="[% r %]" [% IF prefs.pref_rate == r %]selected[% END %]>[% r %] Hz</option>
+			[% END %]
+		</select>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_SQUEEZELITE" desc="PLUGIN_SNAPCASTBRIDGE_SQUEEZELITE_DESC" %]
+		<input type="text" class="stdedit" name="pref_squeezelite" value="[% prefs.pref_squeezelite | html %]" size="40">
+		<div>In use: [% binary | html %]</div>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_EXTRA" desc="PLUGIN_SNAPCASTBRIDGE_EXTRA_DESC" %]
+		<input type="text" class="stdedit" name="pref_extra" value="[% prefs.pref_extra | html %]" size="40">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_EXCLUDE" desc="PLUGIN_SNAPCASTBRIDGE_EXCLUDE_DESC" %]
+		<input type="text" class="stdedit" name="pref_exclude" value="[% prefs.pref_exclude | html %]" size="40">
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_AUTOSWITCH" desc="PLUGIN_SNAPCASTBRIDGE_AUTOSWITCH_DESC" %]
+		<input type="checkbox" name="pref_autoswitch" value="1" [% IF prefs.pref_autoswitch %]checked[% END %]>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SNAPCASTBRIDGE_ZONES" desc="PLUGIN_SNAPCASTBRIDGE_ZONES_DESC" %]
+		[% IF zones.size %]
+		<table cellpadding="4">
+			<tr><th align="left">Lyrion player</th><th align="left">Snapcast group</th><th align="left">Stream</th><th>Port</th><th>Stream status</th><th>Running</th></tr>
+			[% FOREACH z IN zones %]
+			<tr>
+				<td>[% z.name | html %]</td>
+				<td>[% z.group | html %]</td>
+				<td>[% z.streamId | html %]</td>
+				<td>[% z.port %]</td>
+				<td>[% z.streamStatus | html %][% IF z.streamError %] ([% z.streamError | html %])[% END %]</td>
+				<td>[% z.running ? 'yes' : 'no' %]</td>
+			</tr>
+			[% END %]
+		</table>
+		<p><b>snapserver.conf</b></p>
+<pre>[% FOREACH z IN zones %]source = [% z.uri | html %]
+[% END %]</pre>
+		[% ELSE %]
+		[% "PLUGIN_SNAPCASTBRIDGE_NO_ZONES" | string %]
+		[% END %]
+	[% END %]
+
+[% PROCESS settings/footer.html %]
